@@ -6,6 +6,7 @@
 - [`/_user`](/api/endpoints/_user)
 - [`/_settings`](/api/endpoints/_settings)
 - [`/users/{username}`](/api/endpoints/users/username/)
+- [`/users/{username}/feed`](/api/endpoints/users/username/feed)
 
 - [`/push_subscriptions`](/api/endpoints/pushSubscriptions)
 
@@ -41,10 +42,6 @@
 - [`/_commentVote`](/api/endpoints/posts/comments/commentVote)
 - [`/posts/{postId}/comments`](/api/endpoints/posts/comments/comments)
 - [`/posts/{postId}/comments/{commentId}`](/api/endpoints/posts/comments/comments-commentId)
-
-## Users
-
-- [`/users/{username}/feed`](/api/endpoints/users/users-username-feed)
 
 ### Lists
 
