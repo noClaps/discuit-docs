@@ -2,8 +2,7 @@
   "name": "discuit-docs",
   "type": "module",
   "devDependencies": {
-    "markdown-it-footnote": "^4.0.0",
-    "vitepress": "^1.6.4"
+    "vitepress": "^2.0.0-alpha.21"
   },
   "scripts": {
     "dev": "vitepress dev docs",
