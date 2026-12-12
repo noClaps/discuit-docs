@@ -58,19 +58,10 @@ export default defineConfig({
             items: [
               { text: "/_initial", link: "/api/endpoints/_initial" },
               { text: "/_login", link: "/api/endpoints/_login" },
+              { text: "/_signup", link: "/api/endpoints/_signup" },
               {
                 text: "/push_subscriptions",
                 link: "/api/endpoints/pushSubscriptions",
-              },
-              {
-                text: "Authentication",
-                collapsed: true,
-                items: [
-                  {
-                    text: "/_signup",
-                    link: "/api/endpoints/authentication/signup",
-                  },
-                ],
               },
               {
                 text: "Communities",

@@ -1,12 +1,10 @@
 # Endpoints
 
 - [`/_initial`](/api/endpoints/_initial)
-- [`/push_subscriptions`](/api/endpoints/pushSubscriptions)
-
-## Authentication
-
 - [`/_login`](/api/endpoints/_login)
-- [`/_signup`](/api/endpoints/authentication/signup)
+- [`/_signup`](/api/endpoints/_signup)
+
+- [`/push_subscriptions`](/api/endpoints/pushSubscriptions)
 
 ## Communities
 
