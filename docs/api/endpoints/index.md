@@ -1,6 +1,6 @@
 # Endpoints
 
-- [`/_initial`](/api/endpoints/initial)
+- [`/_initial`](/api/endpoints/_initial)
 - [`/push_subscriptions`](/api/endpoints/pushSubscriptions)
 
 ## Authentication
