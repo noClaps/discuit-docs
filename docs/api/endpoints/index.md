@@ -5,7 +5,7 @@
 
 ## Authentication
 
-- [`/_login`](/api/endpoints/authentication/login)
+- [`/_login`](/api/endpoints/_login)
 - [`/_signup`](/api/endpoints/authentication/signup)
 
 ## Communities
