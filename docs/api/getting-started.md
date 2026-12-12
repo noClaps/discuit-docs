@@ -9,4 +9,4 @@ Base URL: `https://discuit.org/api/`
 - [Authentication](/api/authentication)
 - [Types](/api/types)
 - [Errors](/api/errors/)
-- [Endpoints](/api/endpoints/)
+- [Endpoints](/api/endpoints/_initial)
