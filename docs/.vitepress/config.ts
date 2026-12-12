@@ -44,10 +44,6 @@ export default defineConfig({
             link: "/api/getting-started",
           },
           {
-            text: "Authentication",
-            link: "/api/authentication",
-          },
-          {
             text: "Types",
             link: "/api/types",
           },
