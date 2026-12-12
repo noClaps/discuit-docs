@@ -201,11 +201,7 @@ type Notification = {
 
   // The type of notification.
   type:
-    | "new_comment"
-    | "comment_reply"
-    | "new_votes"
-    | "deleted_post"
-    | "mod_add";
+    "new_comment" | "comment_reply" | "new_votes" | "deleted_post" | "mod_add";
 
   // The content of the notification. The structure of this object will vary based on the type of notification.
   notif:
@@ -423,5 +419,19 @@ type User = {
 type Badge = {
   id: int; // The ID of the badge.
   type: string; // The type of badge.
+};
+```
+
+### UserAdminView
+
+```ts
+type UserAdminView = {
+  // Everything from User...
+
+  createdIP: string | null;
+  userIndex: int;
+  lastSeen: time;
+  lastSeenIP: string | null;
+  webPushSubscriptionsCount: int;
 };
 ```
