@@ -45,12 +45,12 @@ type Response = {
 
 ### Possible errors
 
-| HTTP Status Code | [APIError](/api/errors/) code |
-| ---------------- | ----------------------------- |
-| 403              | not_admin                     |
-| 400              | invalid_cursor                |
-| 400              | invalid_limit                 |
-| 400              | invalid_filter                |
+| HTTP Status Code | [APIError](/api/errors) code |
+| ---------------- | ---------------------------- |
+| 403              | not_admin                    |
+| 400              | invalid_cursor               |
+| 400              | invalid_limit                |
+| 400              | invalid_filter               |
 
 ## POST
 
