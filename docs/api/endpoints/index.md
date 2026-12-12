@@ -4,6 +4,7 @@
 - [`/_login`](/api/endpoints/_login)
 - [`/_signup`](/api/endpoints/_signup)
 - [`/_user`](/api/endpoints/_user)
+- [`/_settings`](/api/endpoints/_settings)
 
 - [`/push_subscriptions`](/api/endpoints/pushSubscriptions)
 
@@ -42,7 +43,6 @@
 
 ## Users
 
-- [`/_settings`](/api/endpoints/users/settings)
 - [`/users/{username}`](/api/endpoints/users/users-username)
 - [`/users/{username}/feed`](/api/endpoints/users/users-username-feed)
 
