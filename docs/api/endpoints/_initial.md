@@ -25,7 +25,7 @@ type Response = {
   communities: Community[];
 
   // Discuit total user count.
-  noUsers: number;
+  noUsers: int;
 
   // The list of communities that the authenticated user is banned from. If not
   // authenticated, this value is null.
@@ -40,10 +40,10 @@ type Response = {
   };
 
   // The minimum number of points required to be able to submit image posts.
-  imagePostSubmitReqPoints: number;
+  imagePostSubmitReqPoints: int;
 
   // The minimum number of points required to be able to submit link posts.
-  linkPostSubmitReqPoints: number;
+  linkPostSubmitReqPoints: int;
 };
 ```
 
