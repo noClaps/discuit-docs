@@ -16,6 +16,11 @@ type Response = {
 };
 ```
 
+Types:
+
+- [Post](/api/types#post)
+- [Comment](/api/types#comment)
+
 Feeds of banned users can only be viewed by admins.
 
 You can add a `?filter=posts` or `?filter=comments` query parameter to only get posts or comments, respectively.
