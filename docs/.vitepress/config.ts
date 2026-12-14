@@ -32,72 +32,69 @@ export default defineConfig({
       },
       {
         text: "API",
+        base: "/api",
         items: [
-          { text: "Getting started", link: "/api/getting-started" },
-          { text: "Types", link: "/api/types" },
-          { text: "Errors", link: "/api/errors" },
+          { text: "Getting started", link: "/getting-started" },
+          { text: "Types", link: "/types" },
+          { text: "Errors", link: "/errors" },
           {
             text: "Endpoints",
+            base: "/api/endpoints",
             collapsed: true,
             items: [
-              { text: "/_initial", link: "/api/endpoints/_initial" },
-              { text: "/_login", link: "/api/endpoints/_login" },
-              { text: "/_signup", link: "/api/endpoints/_signup" },
-              { text: "/_user", link: "/api/endpoints/_user" },
-              { text: "/_settings", link: "/api/endpoints/_settings" },
+              { text: "/_initial", link: "/_initial" },
+              { text: "/_login", link: "/_login" },
+              { text: "/_signup", link: "/_signup" },
+              { text: "/_user", link: "/_user" },
+              { text: "/_settings", link: "/_settings" },
               {
-                text: "/users/{username}",
-                link: "/api/endpoints/users/username/",
-              },
-              {
-                text: "/users/{username}/feed",
-                link: "/api/endpoints/users/username/feed",
-              },
-              {
-                text: "/push_subscriptions",
-                link: "/api/endpoints/pushSubscriptions",
-              },
-              {
-                text: "Communities",
-                collapsed: true,
+                text: "/users",
+                base: "/api/endpoints/users",
                 items: [
                   {
-                    text: "/_joinCommunity",
-                    link: "/api/endpoints/communities/joinCommunity",
+                    text: "/{username}",
+                    link: "/",
+                    base: "/api/endpoints/users/username/",
+                    items: [
+                      { text: "/feed", link: "/feed" },
+                      { text: "/pro_pic", link: "/pro_pic" },
+                    ],
                   },
-                  {
-                    text: "/communities",
-                    link: "/api/endpoints/communities/communities",
-                  },
+                ],
+              },
+              { text: "/push_subscriptions", link: "/pushSubscriptions" },
+              {
+                text: "Communities",
+                base: "/api/endpoints/communities",
+                collapsed: true,
+                items: [
+                  { text: "/_joinCommunity", link: "/joinCommunity" },
+                  { text: "/communities", link: "/communities" },
                   {
                     text: "/communities/{communityId}",
-                    link: "/api/endpoints/communities/communities-communityId",
+                    link: "/communities-communityId",
                   },
                   {
                     text: "Mods",
+                    base: "/api/endpoints/communities/mods",
                     collapsed: true,
                     items: [
-                      {
-                        text: "/communities/.../mods",
-                        link: "/api/endpoints/communities/mods/mods",
-                      },
+                      { text: "/communities/.../mods", link: "/mods" },
                       {
                         text: "/communities/.../mods/{mod}",
-                        link: "/api/endpoints/communities/mods/mods-mod",
+                        link: "/mods-mod",
                       },
                     ],
                   },
                   {
                     text: "Rules",
+                    base: "/api/endpoints/communities/rules",
                     collapsed: true,
                     items: [
-                      {
-                        text: "/communities/.../rules",
-                        link: "/api/endpoints/communities/rules/rules",
-                      },
+                      { text: "/communities/.../rules", link: "/rules" },
                       {
                         text: "/communities/.../rules/{ruleId}",
-                        link: "/api/endpoints/communities/rules/rules-ruleId",
+                        link: "/rules-ruleId",
                       },
                     ],
                   },
@@ -105,43 +102,34 @@ export default defineConfig({
               },
               {
                 text: "Notifications",
+                base: "/api/endpoints/notifications",
                 collapsed: true,
                 items: [
-                  {
-                    text: "/notifications",
-                    link: "/api/endpoints/notifications/notifications",
-                  },
+                  { text: "/notifications", link: "/notifications" },
                   {
                     text: "/notifications/{notificationId}",
-                    link: "/api/endpoints/notifications/notifications-notificationId",
+                    link: "/notifications-notificationId",
                   },
                 ],
               },
               {
                 text: "Posts",
+                base: "/api/endpoints/posts",
                 collapsed: true,
                 items: [
-                  { text: "/_postVote", link: "/api/endpoints/posts/postVote" },
-                  { text: "/posts", link: "/api/endpoints/posts/posts" },
-                  {
-                    text: "/posts/{postId}",
-                    link: "/api/endpoints/posts/posts-postId",
-                  },
+                  { text: "/_postVote", link: "/postVote" },
+                  { text: "/posts", link: "/posts" },
+                  { text: "/posts/{postId}", link: "/posts-postId" },
                   {
                     text: "Comments",
+                    base: "/api/endpoints/posts/comments",
                     collapsed: true,
                     items: [
-                      {
-                        text: "/_commentVote",
-                        link: "/api/endpoints/posts/comments/commentVote",
-                      },
-                      {
-                        text: "/posts/{postId}/comments",
-                        link: "/api/endpoints/posts/comments/comments",
-                      },
+                      { text: "/_commentVote", link: "/commentVote" },
+                      { text: "/posts/{postId}/comments", link: "/comments" },
                       {
                         text: "/posts/.../.../{commentId}",
-                        link: "/api/endpoints/posts/comments/comments-commentId",
+                        link: "/comments-commentId",
                       },
                     ],
                   },
@@ -149,32 +137,28 @@ export default defineConfig({
               },
               {
                 text: "Users",
+                base: "/api/endpoints/users",
                 collapsed: true,
                 items: [
                   {
                     text: "Lists",
+                    base: "/api/endpoints/users/lists",
                     collapsed: true,
                     items: [
-                      {
-                        text: "/users/{username}/lists",
-                        link: "/api/endpoints/users/lists/lists",
-                      },
+                      { text: "/users/{username}/lists", link: "/lists" },
                       {
                         text: "/users/.../lists/{listname}",
-                        link: "/api/endpoints/users/lists/lists-listname",
+                        link: "/lists-listname",
                       },
                       {
                         text: "/users/.../{listname}/items",
-                        link: "/api/endpoints/users/lists/lists-listname-items",
+                        link: "/lists-listname-items",
                       },
                       {
                         text: "/lists/{listId}/items/{itemId}",
-                        link: "/api/endpoints/users/lists/lists-listId-items-itemId",
+                        link: "/lists-listId-items-itemId",
                       },
-                      {
-                        text: "/lists/_saved_to",
-                        link: "/api/endpoints/users/lists/lists-saved-to",
-                      },
+                      { text: "/lists/_saved_to", link: "/lists-saved-to" },
                     ],
                   },
                 ],
