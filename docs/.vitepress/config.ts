@@ -80,6 +80,11 @@ export default defineConfig({
                 base: "/api/endpoints/hidden_posts/",
                 items: [{ text: "/{postId}", link: "/postId" }],
               },
+              {
+                text: "/lists",
+                base: "/api/endpoints/lists/",
+                items: [{ text: "/_saved_to", link: "/_saved_to" }],
+              },
               { text: "/push_subscriptions", link: "/pushSubscriptions" },
               {
                 text: "Communities",
@@ -175,7 +180,6 @@ export default defineConfig({
                         text: "/lists/{listId}/items/{itemId}",
                         link: "/lists-listId-items-itemId",
                       },
-                      { text: "/lists/_saved_to", link: "/lists-saved-to" },
                     ],
                   },
                 ],
