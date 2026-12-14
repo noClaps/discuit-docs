@@ -37,3 +37,9 @@ curl 'https://discuit.org/api/_login' -XPOST \
 -H 'X-Csrf-Token: FcVgW9FZD8w3iptTeh-Nm3cWm4QjVXYulKjqMWjSJkg=' \
 -d '{"username":"neo","password":"whatever"}'
 ```
+
+## Reading the documentation
+
+The title for each page will be the path after the base URL listed above. For instance, for the page titled `/_initial`, the actual API endpoint you will need to call is `https://discuit.org/api/_initial`.
+
+If there is a part of the path in the page title surrounded by `{}` curly braces, that denotes a placeholder for a value you need to put in there. The type of value is usually explained by the label inside the placeholder, such as `{postId}` requiring a post ID or `{username}` requiring a username. For instance, if the page title is `/users/{username}` and the username you'd like to use is `previnder`, then the actual API endpoint you will need to call is `https://discuit.org/api/users/previnder`.
