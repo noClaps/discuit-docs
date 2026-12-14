@@ -61,8 +61,8 @@ export default defineConfig({
                       {
                         text: "/badges",
                         link: "/",
-                        base: "/api/endpoints/users/username/badges",
-                        items: [],
+                        base: "/api/endpoints/users/username/badges/",
+                        items: [{ text: "/{badgeId}", link: "/badgeId" }],
                       },
                     ],
                   },
