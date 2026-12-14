@@ -64,6 +64,12 @@ export default defineConfig({
                         base: "/api/endpoints/users/username/badges/",
                         items: [{ text: "/{badgeId}", link: "/badgeId" }],
                       },
+                      {
+                        text: "/lists",
+                        link: "/",
+                        base: "/api/endpoints/users/username/lists/",
+                        items: [],
+                      },
                     ],
                   },
                 ],
@@ -157,7 +163,6 @@ export default defineConfig({
                     base: "/api/endpoints/users/lists",
                     collapsed: true,
                     items: [
-                      { text: "/users/{username}/lists", link: "/lists" },
                       {
                         text: "/users/.../lists/{listname}",
                         link: "/lists-listname",
