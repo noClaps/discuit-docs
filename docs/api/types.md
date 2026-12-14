@@ -415,7 +415,11 @@ type User = {
   // If the user is a moderator in any communities, the list of communities that the user moderates, otherwise null.
   moddingList: Community[] | null;
 };
+```
 
+### Badge
+
+```ts
 type Badge = {
   id: int; // The ID of the badge.
   type: string; // The type of badge.

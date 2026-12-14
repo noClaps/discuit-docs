@@ -58,6 +58,12 @@ export default defineConfig({
                     items: [
                       { text: "/feed", link: "/feed" },
                       { text: "/pro_pic", link: "/pro_pic" },
+                      {
+                        text: "/badges",
+                        link: "/",
+                        base: "/api/endpoints/users/username/badges",
+                        items: [],
+                      },
                     ],
                   },
                 ],
