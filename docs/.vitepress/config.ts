@@ -72,7 +72,7 @@ export default defineConfig({
                 text: "/hidden_posts",
                 link: "/",
                 base: "/api/endpoints/hidden_posts/",
-                items: [],
+                items: [{ text: "/{postId}", link: "/postId" }],
               },
               { text: "/push_subscriptions", link: "/pushSubscriptions" },
               {
