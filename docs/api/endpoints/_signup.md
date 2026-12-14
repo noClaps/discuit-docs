@@ -9,11 +9,11 @@ Requests must have the following JSON body:
 ```ts
 type Request = {
   username: string;
-  email?: string;
+  email: string | undefined;
   password: string;
 
   // optional hCaptcha token
-  captchaToken?: string;
+  captchaToken: string | undefined;
 };
 ```
 

@@ -5,7 +5,7 @@ All errors returned by Discuit are of the form:
 ```ts
 type Error = {
   status: int; // HTTP status code
-  code?: string; // Custom error code
+  code: string | undefined; // Custom error code
   message: string; // Human-readable error message (could be an empty string)
 };
 ```

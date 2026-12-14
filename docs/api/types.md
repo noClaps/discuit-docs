@@ -1,8 +1,65 @@
 # Types
 
-Time values are quoted strings in the RFC 3339 format with sub-second precision.
+The types in this documentation are denoted using [TypeScript](https://typescriptlang.org) syntax. If you are unfamilar with TypeScript, some things to note about the types are:
 
-`undefined` means that the value is not included as part of the object. `null` means that it is included in the object, but does not have a value.
+- The `time` type is a string in the RFC 3339 format with sub-second precision.
+- The `int` type refers to a 32-bit signed integer.
+- `undefined` means that the key is not included as part of the object. For instance, the type:
+
+  ```ts
+  type T = {
+    name: string;
+    age: int | undefined;
+  };
+  ```
+
+  can mean an either of these objects:
+
+  ```json
+  { "name": "John" }
+  { "name": "John", "age": 25 }
+  ```
+
+- `null` means that the key is included in the object, but its value is a JSON `null`. For example, the type:
+
+  ```ts
+  type T = {
+    name: string;
+    age: int | null;
+  };
+  ```
+
+  can mean either of these objects:
+
+  ```json
+  { "name": "John", "age": 25 }
+  { "name": "John", "age": null }
+  ```
+
+  but not
+
+  ```json
+  { "name": "John" }
+  ```
+
+- The `|` denotes a sum type. For example, `string | int` means that the value for that key can either be a `string` or an `int`. This is generally seen for `T | null` or `T | undefined`.
+- If you see a literal string as a type, such as:
+
+  ```ts
+  type T = {
+    data: "A";
+  };
+  ```
+
+  then that means that the value for `data` must be `"A"`. This also extends to sum types. For instance, the type:
+
+  ```ts
+  type T = {
+    data: "A" | "B" | "C";
+  };
+  ```
+
+  means that the value for `data` must be one of `"A"`, `"B"` or `"C"`.
 
 ## Comment
 

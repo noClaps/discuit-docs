@@ -10,15 +10,15 @@ If the action is `updateProfile`, the request must have the following JSON body:
 
 ```ts
 type Request = {
-  email?: string | null;
-  aboutMe?: string | null;
-  upvoteNotificationsOff?: boolean;
-  replyNotificationsOff?: boolean;
-  homeFeed?: string;
-  rememberFeedSort?: boolean;
-  embedsOff?: boolean;
-  hideUserProfilePictures: boolean;
-  requireAltText?: boolean;
+  email: string | null | undefined;
+  aboutMe: string | null | undefined;
+  upvoteNotificationsOff: boolean | undefined;
+  replyNotificationsOff: boolean | undefined;
+  homeFeed: string | undefined;
+  rememberFeedSort: boolean | undefined;
+  embedsOff: boolean | undefined;
+  hideUserProfilePictures: boolean | undefined;
+  requireAltText: boolean | undefined;
 };
 ```
 
