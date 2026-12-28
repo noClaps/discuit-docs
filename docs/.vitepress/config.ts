@@ -26,38 +26,38 @@ export default defineConfig({
           { text: "Errors", link: "/api/errors" },
           {
             text: "Endpoints",
+            base: "/api/endpoints/",
             collapsed: true,
             items: [
-              { text: "/_initial", link: "/api/endpoints/_initial" },
-              { text: "/_login", link: "/api/endpoints/_login" },
-              { text: "/_signup", link: "/api/endpoints/_signup" },
-              { text: "/_user", link: "/api/endpoints/_user" },
-              { text: "/_settings", link: "/api/endpoints/_settings" },
-              { text: "/push_subscriptions", link: "/api/endpoints/push_subscriptions" },
-              { text: "/community_requests", link: "/api/endpoints/community_requests" },
+              { text: "/_initial", link: "/_initial" },
+              { text: "/_login", link: "/_login" },
+              { text: "/_signup", link: "/_signup" },
+              { text: "/_user", link: "/_user" },
+              { text: "/_settings", link: "/_settings" },
+              { text: "/push_subscriptions", link: "/push_subscriptions" },
+              { text: "/community_requests", link: "/community_requests" },
               {
                 text: "/users",
+                collapsed: true,
                 items: [
                   {
                     text: "/{username}",
-                    link: "/api/endpoints/users/{username}/",
+                    link: "/users/{username}/",
+                    collapsed: true,
                     items: [
-                      { text: "/feed", link: "/api/endpoints/users/{username}/feed" },
-                      { text: "/pro_pic", link: "/api/endpoints/users/{username}/pro_pic" },
+                      { text: "/feed", link: "/users/{username}/feed" },
+                      { text: "/pro_pic", link: "/users/{username}/pro_pic" },
                       {
                         text: "/badges",
-                        link: "/api/endpoints/users/{username}/badges/",
-                        items: [
-                          {
-                            text: "/{badgeId}",
-                            link: "/api/endpoints/users/{username}/badges/{badgeId}",
-                          },
-                        ],
+                        link: "/users/{username}/badges/",
+                        collapsed: true,
+                        items: [{ text: "/{badgeId}", link: "/users/{username}/badges/{badgeId}" }],
                       },
                     ],
                   },
                 ],
               },
+              { text: "/hidden_posts", link: "/hidden_posts" },
               {
                 text: "Communities",
                 collapsed: true,
