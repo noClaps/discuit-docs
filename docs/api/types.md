@@ -1,8 +1,26 @@
 # Types
 
-Time values are quoted strings in the RFC 3339 format with sub-second precision.
+The types listed in this documentation are in [TypeScript](https://typescriptlang.org) type declaration syntax, which you should translate to your desired language's syntax. `undefined` means that the key may be omitted from the JSON, and `null` means that the key is included in the object but the value may be `null`. A type like `` `A_${int}` `` is string interpolation, meaning the value will be a string that looks like `A_12345678`.
 
-`undefined` means that the value is not included as part of the object. `null` means that it is included in the object, but does not have a value.
+## Base types
+
+```ts
+type datetime = string; // RFC 3339 datetime with sub-second precision.
+type int = int32; // 32-bit signed integer.
+type id = string; // 24-character hex string.
+
+type UserGroup = "normal" | "mods" | "admins";
+type ContentType = "post" | "comment";
+type PostType = "text" | "image" | "link";
+type FeedType = "all" | "subscriptions" | "moderating" | "community" | "user";
+type FeedSort = "latest" | "hot" | "activity" | "day" | "week" | "month" | "year" | "all";
+type ImageFormat = "jpeg" | "webp" | "png";
+type ImageFit = "cover" | "contain";
+type ListItemsSort = "addedDsc" | "addedAsc" | "createdDsc" | "createdAsc";
+type MuteType = "user" | "community";
+type CommunitiesSort = "new" | "old" | "size" | "name_asc" | "name_dsc";
+type CommunitiesSet = "all" | "default" | "subscribed";
+```
 
 ## Comment
 
@@ -32,13 +50,13 @@ type Comment = {
   body: string; // The body of the comment.
   upvotes: int; // The number of upvotes that the comment has.
   downvotes: int; // The number of downvotes that the comment has.
-  createdAt: time; // The time at which the comment was created.
-  editedAt: time | null; // If the comment was edited, the time at which it was last edited, otherwise null.
+  createdAt: datetime; // The time at which the comment was created.
+  editedAt: datetime | null; // If the comment was edited, the time at which it was last edited, otherwise null.
 
   contentStripped: boolean | undefined; // If the content of the comment was deleted, otherwise undefined.
   deleted: boolean; // If the comment was deleted.
   // If the comment was deleted, the time at which it was deleted, otherwise null.
-  deletedAt: time | null;
+  deletedAt: datetime | null;
   // If the comment was deleted, in what capacity it was deleted, otherwise undefined.
   deletedAs: "normal" | "admins" | "mods" | undefined;
 
@@ -61,49 +79,48 @@ type Comment = {
 
 ```ts
 type Community = {
-  id: string; // The ID of the community.
-  userId: string; // ID of the user who created the community.
-
-  name: string; // The name of the community.
-  nsfw: boolean; // If the community hosts NSFW content.
-  about: string | null; // The description of the community, null if no description was set. Maximum 2000 characters.
-
-  noMembers: int; // The number of members of the community.
-
-  proPic: Image; // The community icon.
-  bannerImage: Image; // The community banner image.
-  postingRestricted: boolean; // If true, only moderators of the community (or admins) can create posts in the community.
-
-  createdAt: time; // The time at which the community was created.
-  deletedAt: time | null; // If the community was deleted, the time at which it was deleted, otherwise null.
-
-  // If the community is a default community, only returned if the default communities are requested.
-  isDefault: boolean | undefined;
-
-  userJoined: boolean | null; // Indicates whether the authenticated user is a member. If not authenticated, this is null.
-  userMod: boolean; // Indicates whether the authenticated user is a moderator. If not authenticated, this is null.
-
-  mods: User[]; // The User objects of all of the moderators of the community.
-  rules: CommunityRule[]; // The list of community rules. The list is empty if there are no rules.
-
-  ReportDetails: {
-    noReports: int; // The total number of reports.
-    noPostReports: int; // The total number of posts reported.
-    noCommentReports: int; // The total number of comments reported.
-  } | null; // Only visible to moderators of the community, otherwise null.
+  id: id;
+  userId: id; // User who created the community.
+  name: string;
+  nsfw: boolean;
+  about: string | null; // null if community was created without a description.
+  noMembers: int;
+  proPic: Image | null; // null if community has no icon.
+  bannerImage: Image | null; // null if community as no banner image.
+  postingRestricted: boolean; // If true, only admins and mods of the community can post.
+  createdAt: datetime;
+  deletedAt: datetime | null; // null if community isn't deleted.
+  isDefault: boolean | undefined; // Omitted unless loaded.
+  userJoined: boolean | null; // null if viewer is logged out or endpoint doesn't load it.
+  userMod: boolean | null; // null for the same reasons as userJoined.
+  isMuted: boolean; // false when endpoint loads without a viewer, even if it's muted.
+  mods: User[] | null; // null if the endpoint doesn't load mods.
+  rules: CommunityRule[] | null; // null for the same reason as mods.
+  ReportsDetails: CommunityReportsDetails | null; // null if viewer isn't admin or mod of the community.
 };
+```
 
+### CommunityReportsDetails
+
+```ts
+type CommunityReportsDetails = {
+  noReports: int;
+  noPostReports: int;
+  noCommentReports: int;
+};
+```
+
+### CommunityRule
+
+```ts
 type CommunityRule = {
   id: int; // The ID of the community rule.
-
   rule: string; // The title of the rule.
   description: string | null; // The description of the rule. If no description was set, this is null.
-
   communityId: string; // The ID of the community in which this is a rule.
   zIndex: int; // The index of the rule. A smaller value means that the rule is closer to the top.
-
   createdBy: string; // The ID of the user that created the rule.
-  createdAt: time; // The time at which the rule was created.
+  createdAt: datetime; // The time at which the rule was created.
 };
 ```
 
@@ -158,8 +175,8 @@ type List = {
   public: boolean; // Indicates whether the list is a public or a private list.
   numItems: int; // Number of items in the list.
   sort: "addedDsc" | "addedAsc" | "createdDsc" | "createdAsc"; // The current sorting of the list.
-  createdAt: time; // The time at which the list was created.
-  lastUpdatedAt: time; // The last time an item was added to the list (for brand new lists this value is the same as createdAt).
+  createdAt: datetime; // The time at which the list was created.
+  lastUpdatedAt: datetime; // The last time an item was added to the list (for brand new lists this value is the same as createdAt).
 };
 ```
 
@@ -171,25 +188,47 @@ type ListItem = {
   listId: int; // The ID of the list in which this is an item.
   targetType: "post" | "comment"; // The type of the list item, post or comment.
   targetId: string; // The ID of the original post or comment.
-  createdAt: time; // The time at which this list item was created (when the post/comment was added to the list).
+  createdAt: datetime; // The time at which this list item was created (when the post/comment was added to the list).
   targetItem: Post | Comment; // The original post or comment object.
 };
 ```
 
-## Mute
+## Mutes
 
 ```ts
-type Mute = {
-  id: string; // The ID of the mute.
-  type: "user" | "community"; // Whether a user or community is being muted.
-  mutedUserId: string | undefined; // If a user is being muted, the ID of the user, otherwise undefined.
-  mutedCommunityId: string | undefined; // If a community is being muted, the ID of the community, otherwise undefined.
+type Mutes = {
+  communityMutes: CommunityMute[];
+  userMutes: UserMute[];
+};
+```
 
-  createdAt: time; // The time at which the mute was created.
+### Mute
 
-  mutedUser: User | undefined; // If a user is being muted, the User object of the user, otherwise undefined.
-  // If a community is being muted, the Community object of the community, otherwise undefined.
-  mutedCommunity: Community | undefined;
+```ts
+type Mute = UserMute | CommunityMute;
+```
+
+### UserMute
+
+```ts
+type UserMute = {
+  id: `u_${int}`;
+  type: "user";
+  mutedUserId: id;
+  createdAt: datetime;
+  mutedUser: User | undefined; // Omitted if muted account is deleted.
+};
+```
+
+### CommunityMute
+
+```ts
+type CommunityMute = {
+  id: `c_${int}`;
+  type: "community";
+  mutedCommunityId: id;
+  createdAt: datetime;
+  mutedCommunity: Community | undefined; // Omitted if the community's record can't be found.
 };
 ```
 
@@ -200,12 +239,7 @@ type Notification = {
   id: int; // The ID of the notification.
 
   // The type of notification.
-  type:
-    | "new_comment"
-    | "comment_reply"
-    | "new_votes"
-    | "deleted_post"
-    | "mod_add";
+  type: "new_comment" | "comment_reply" | "new_votes" | "deleted_post" | "mod_add";
 
   // The content of the notification. The structure of this object will vary based on the type of notification.
   notif:
@@ -217,8 +251,8 @@ type Notification = {
     | ModAddNotif;
 
   seen: boolean; // Whether the notification was seen by the authenticated user.
-  seenAt: time | null; // If the notification was seen, the time at which it was seen, otherwise null.
-  createdAt: time; // The time at which the notification was created.
+  seenAt: datetime | null; // If the notification was seen, the time at which it was seen, otherwise null.
+  createdAt: datetime; // The time at which the notification was created.
 };
 
 type NewVotesNotif = {
@@ -239,7 +273,7 @@ type DeletedPostNotif = {
 type NewCommentNotif = {
   commentAuthor: string; // The username of the comment author.
   commentId: string; // The ID of the comment.
-  firstCreatedAt: time; // The time at which the first comment was created.
+  firstCreatedAt: datetime; // The time at which the first comment was created.
   noComments: number; // The number of new comments on the post.
   post: Post; // The parent post.
   postId: string; // The ID of the post.
@@ -248,7 +282,7 @@ type NewCommentNotif = {
 type CommentReplyNotif = {
   commentAuthor: string; // The username of the comment author.
   commentId: string; // The ID of the comment.
-  firstCreatedAt: time; // The time at which the first comment was created.
+  firstCreatedAt: datetime; // The time at which the first comment was created.
   noComments: number; // The number of comments on the post.
   parentCommitId: string; // The ID of the parent comment.
   post: Post; // The parent post.
@@ -308,19 +342,19 @@ type Post = {
   lockedBy: string | null; // Who locked the post.
   // In what capacity the post was locked, undefined if the post is not locked
   lockedByGroup: "owner" | "admins" | "mods" | undefined;
-  lockedAt: time | null; // Time at which the post was locked, null if the post is not locked
+  lockedAt: datetime | null; // Time at which the post was locked, null if the post is not locked
 
   upvotes: int; // The number of upvotes the post has
   downvotes: int; // The number of downvotes the post has
   hotness: int; // For ordering posts by 'hot'
 
-  createdAt: time; // The time when the post was created
-  editedAt: time | null; // Last edited time.
+  createdAt: datetime; // The time when the post was created
+  editedAt: datetime | null; // Last edited time.
   // Either the post created time or, if there are comments on the post, the time the most recent comment was created at.
-  lastActivityAt: time;
+  lastActivityAt: datetime;
 
   deleted: boolean; // If the post was deleted
-  deletedAt: time | null; // Time at which the post was deleted, null if the post has not been deleted
+  deletedAt: datetime | null; // Time at which the post was deleted, null if the post has not been deleted
   deletedBy: string | null; // ID of the user who deleted the post.
   deletedAs: "normal" | "admins" | "mods" | undefined;
   // If true, the body of the post and all associated links or images are deleted.
@@ -362,21 +396,21 @@ type Report = {
   targetId: string; // The ID of the post or the comment that was reported.
 
   actionTaken: string | null; // If an action was taken, a description of the action, otherwise null.
-  dealtAt: time | null; // If the report was dealt with, the time at which it was dealt with, otherwise null.
+  dealtAt: datetime | null; // If the report was dealt with, the time at which it was dealt with, otherwise null.
   dealtBy: string | null; // If the report was dealt with, the ID of the user by which it was dealt, otherwise null.
 
-  createdAt: time; // The time that the report was created.
+  createdAt: datetime; // The time that the report was created.
   target: Comment | Post; // The Comment or Post objected that the report is made against.
 };
 ```
 
-## ReportReason
+### ReportReason
 
 ```ts
 type ReportReason = {
   id: int;
   title: string;
-  description: string | null;
+  description: string | null; // null if the reason has no description.
 };
 ```
 
@@ -384,42 +418,51 @@ type ReportReason = {
 
 ```ts
 type User = {
-  id: string; // The ID of the user.
-  username: string; // The username of the user. Minimum 3 characters. Maximum 21 characters.
-
-  email: string | null; // If an email address was provided, the email address of the user, otherwise null.
-  emailConfirmedAt: time | null; // If the email address was confirmed, the time at which it was confirmed, otherwise null.
-
-  aboutMe: string | null; // The about set by the user. Maximum 10000 characters. If no about was set, this is null.
-  points: int; // The number of points that the user has.
-
-  isAdmin: boolean; // If the user is an admin.
-  proPic: Image | null; // If a profile picture was set, the profile picture of the user, otherwise null.
-  badges: Badge[]; // The list of badges that the user has, can be empty.
-
-  noPosts: int; // The number of posts the user has made.
-  noComments: int; // The number of comments the user has made.
-
-  createdAt: time; // The time at which the account was created.
-  deleted: boolean; // If the account has been deleted.
-  deletedAt: time | null | undefined; // If the account was deleted, the time at which it was deleted, otherwise null.
-
-  upvoteNotificationsOff: boolean; // If the user has turned off upvote notifications.
-  replyNotificationsOff: boolean; // If the user has turned off reply notifications.
-  homeFeed: "all" | "subscriptions"; // The feed the user has set as their home feed.
-  rememberFeedSort: boolean; // If the user wants their feed sort to be remembered.
-  embedsOff: boolean; // If the user wants to turn off embeds for link posts.
-  hideUserProfilePictures: boolean; // If the user wants to hide other users' profile pictures.
-
-  bannedAt: time | null; // If the user was banned, the time at which they were banned, otherwise null.
-  isBanned: boolean; // If the user was banned.
-
-  notificationsNewCount: int; // The number of new notifications the user has.
-
-  // If the user is a moderator in any communities, the list of communities that the user moderates, otherwise null.
+  id: id; // All zeros if account is deleted and viewer isn't an admin.
+  username: string; // "ghost" if account is deleted and viewer isn't an admin (except GET /api/users/{username}).
+  // null if user has no email, or viewer isn't this user or admin.
+  // Also null for endpoints where user is loaded without a viewer
+  email: string | null;
+  emailConfirmedAt: datetime | null; // null if email isn't confirmed.
+  aboutMe: string | null; // null if user never saved a bio or user is deleted.
+  points: int;
+  isAdmin: boolean;
+  proPic: Image | null; // null if user has no profile picture.
+  badges: Badge[];
+  noPosts: int;
+  noComments: int;
+  lastSeenMonth: string; // e.g. "November 2024".
+  createdAt: datetime;
+  deleted: boolean;
+  // null if account isn't deleted.
+  // "0001-01-01T00:00:00Z" if deleted and viewer isn't admin.
+  deletedAt: datetime | null;
+  upvoteNotificationsOff: boolean;
+  replyNotificationsOff: boolean;
+  homeFeed: FeedType;
+  rememberFeedSort: boolean;
+  embedsOff: boolean;
+  hideUserProfilePictures: boolean;
+  requireAltText: boolean;
+  bannedAt: datetime | null; // null if user is not banned.
+  isBanned: boolean;
+  notificationsNewCount: int;
+  // null if user moderates nothing, or if the endpoint doesn't load the list.
   moddingList: Community[] | null;
+  // Omitted unless viewer is admin and endpoint passes viewer when loading user.
+  lastSeen: datetime | undefined;
+  // Omitted for the same reason as lastSeen.
+  // null if no IP has been recorded.
+  lastSeenIP: string | null | undefined;
+  // Omitted for the same reason as lastSeen.
+  // null if no IP was recorded at signup.
+  createdIP: string | null | undefined;
 };
+```
 
+### Badge
+
+```ts
 type Badge = {
   id: int; // The ID of the badge.
   type: string; // The type of badge.

@@ -28,7 +28,7 @@ export default defineConfig({
             text: "Endpoints",
             collapsed: true,
             items: [
-              { text: "/_initial", link: "/api/endpoints/initial" },
+              { text: "/_initial", link: "/api/endpoints/_initial" },
               {
                 text: "/push_subscriptions",
                 link: "/api/endpoints/pushSubscriptions",
