@@ -1,26 +1,16 @@
-# /users/{username}/badges
+# /users/{username}/badges/\{badgeId}
 
-This endpoint is used to give a badge to a user by an authenticated admin.
+This endpoint is used to remove a badge from a user by an authenticated admin.
 
-## POST
+## DELETE
 
-Requests must have the following JSON body:
+There is no request body. `badgeId` is the ID of the badge by default. If the `?byType=true` query parameter is used, then `badgeId` is the type of the badge instead.
 
-```ts
-type Request = {
-  type: "string"; // A badge type that exists on the server. "supporter" is always created.
-};
+On success, the response body will be:
+
+```json
+{ "success": true }
 ```
-
-On success, the following JSON body is returned:
-
-```ts
-type Response = Badge[];
-```
-
-Types:
-
-- [`Badge`](../../../types.md#badge)
 
 ### Errors
 
@@ -34,13 +24,13 @@ You will get this error if there is no authenticated user in the current session
 }
 ```
 
-You will get this error if the request JSON body is malformed:
+You will get this error if the badge ID being used does not exist.
 
 ```json
 {
   "status": 400,
-  "code": "invalid_json",
-  "message": "Invalid JSON body."
+  "code": "bad_badge_id",
+  "message": "Bad badge id."
 }
 ```
 
@@ -50,7 +40,7 @@ You will get this error if the authenticated user is not an admin:
 {
   "status": 403,
   "code": "not_admin",
-  "message": "User not admin."
+  "message": "Not admin."
 }
 ```
 
@@ -74,7 +64,7 @@ You will get this error if the target user does not exist:
 }
 ```
 
-You will get this error if the requested badge type does not exist:
+You will get this error if the badge type (when using `?byType=true`) does not exist:
 
 ```json
 {
