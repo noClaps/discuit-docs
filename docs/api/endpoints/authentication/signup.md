@@ -25,9 +25,9 @@ Upon successful signup, the user is logged in automatically in the current sessi
 
 ### Possible errors
 
-| HTTP status code | [APIError](/api/errors/) code |
-| ---------------- | ------------------------- |
-| 409              | `user_exists`             |
-| 409              | `email_exists`            |
-| 400              | `invalid_username`        |
-| 400              | `already_logged_in`       |
+| HTTP status code | [APIError](/api/errors) code |
+| ---------------- | ---------------------------- |
+| 409              | `user_exists`                |
+| 409              | `email_exists`               |
+| 400              | `invalid_username`           |
+| 400              | `already_logged_in`          |

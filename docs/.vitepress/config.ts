@@ -12,35 +12,18 @@ export default defineConfig({
     logo: "/favicon.png",
     siteTitle: "Discuit Docs",
     nav: [
-      {
-        text: "Documentation",
-        link: "/getting-started",
-      },
-      {
-        text: "Discuit",
-        link: "https://discuit.org",
-      },
+      { text: "Documentation", link: "/getting-started" },
+      { text: "Discuit", link: "https://discuit.org" },
     ],
     sidebar: [
-      {
-        text: "Getting started",
-        link: "/getting-started",
-      },
-      {
-        text: "Self-hosting",
-        link: "/self-hosting",
-      },
+      { text: "Getting started", link: "/getting-started" },
+      { text: "Self-hosting", link: "/self-hosting" },
       {
         text: "API",
         items: [
-          {
-            text: "Getting started",
-            link: "/api/getting-started",
-          },
-          {
-            text: "Types",
-            link: "/api/types",
-          },
+          { text: "Getting started", link: "/api/getting-started" },
+          { text: "Types", link: "/api/types" },
+          { text: "Errors", link: "/api/errors" },
           {
             text: "Endpoints",
             collapsed: true,
@@ -196,29 +179,6 @@ export default defineConfig({
                     ],
                   },
                 ],
-              },
-            ],
-          },
-          {
-            text: "Errors",
-            collapsed: true,
-            link: "/api/errors/",
-            items: [
-              {
-                text: "400 - Bad request",
-                link: "/api/errors/400-bad-request",
-              },
-              {
-                text: "404 - Not found",
-                link: "/api/errors/404-not-found",
-              },
-              {
-                text: "429 - Too many requests",
-                link: "/api/errors/429-too-many-requests",
-              },
-              {
-                text: "500 - Internal server error",
-                link: "/api/errors/500-internal-server-error",
               },
             ],
           },
