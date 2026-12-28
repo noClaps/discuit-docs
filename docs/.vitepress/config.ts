@@ -57,7 +57,12 @@ export default defineConfig({
                   },
                 ],
               },
-              { text: "/hidden_posts", link: "/hidden_posts" },
+              {
+                text: "/hidden_posts",
+                link: "/hidden_posts/",
+                collapsed: true,
+                items: [{ text: "/{postId}", link: "/hidden_posts/{postId}" }],
+              },
               {
                 text: "Communities",
                 collapsed: true,
