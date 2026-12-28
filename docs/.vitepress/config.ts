@@ -29,6 +29,7 @@ export default defineConfig({
             collapsed: true,
             items: [
               { text: "/_initial", link: "/api/endpoints/_initial" },
+              { text: "/_login", link: "/api/endpoints/_login" },
               {
                 text: "/push_subscriptions",
                 link: "/api/endpoints/pushSubscriptions",
@@ -37,10 +38,6 @@ export default defineConfig({
                 text: "Authentication",
                 collapsed: true,
                 items: [
-                  {
-                    text: "/_login",
-                    link: "/api/endpoints/authentication/login",
-                  },
                   {
                     text: "/_signup",
                     link: "/api/endpoints/authentication/signup",
