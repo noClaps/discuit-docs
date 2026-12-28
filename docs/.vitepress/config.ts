@@ -34,6 +34,7 @@ export default defineConfig({
               { text: "/_user", link: "/api/endpoints/_user" },
               { text: "/_settings", link: "/api/endpoints/_settings" },
               { text: "/push_subscriptions", link: "/api/endpoints/push_subscriptions" },
+              { text: "/community_requests", link: "/api/endpoints/community_requests" },
               {
                 text: "Communities",
                 collapsed: true,
