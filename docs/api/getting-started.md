@@ -37,3 +37,11 @@ curl 'https://discuit.org/api/_login' -XPOST \
 -H 'X-Csrf-Token: FcVgW9FZD8w3iptTeh-Nm3cWm4QjVXYulKjqMWjSJkg=' \
 -d '{"username":"neo","password":"whatever"}'
 ```
+
+## How to read this documentation
+
+Each endpoint is documented under `https://docs.discuit.org/api/endpoints/`.
+
+If there is a part surrounded by curly braces `{}` in the endpoint's path, that is a placeholder that you must replace when you make the request. The value for the placeholder is usually self-explanatory from the path and the name of the placeholder. For instance, for the endpoint `/api/users/{username}` you must replace `{username}` with a username when making the request, such as `/api/users/previnder` for the username `previnder`.
+
+Each endpoint's page lists its own methods, request bodies, query parameters, response bodies, errors, etc. The shape of error responses is listed on the [errors page](./errors.md), along with some common errors that can be returned by any endpoint. The common type definitions are listed on the [types page](./types.md).
