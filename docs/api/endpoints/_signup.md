@@ -29,6 +29,8 @@ Passwords must:
 - not be empty.
 - have at least 8 characters.
 
+**Rate limit**: 2/min, 10/6h
+
 ### Errors
 
 You will get this error if the JSON request body is malformed:
@@ -125,5 +127,3 @@ You will get this error if a user already exists with the username being created
   "message": "A user with username {username} already exists."
 }
 ```
-
-The rate limit for this endpoint is 2/min and 10/6h per IP.

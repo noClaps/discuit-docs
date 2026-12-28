@@ -41,7 +41,6 @@ The API errors returned by each endpoint are detailed on the respective endpoint
     "message": "Too Many Requests."
   }
   ```
-  Unless otherwise stated, the update (non-GET) rate limit is 1/s and 2000/day and the vote rate limit is 4/s and 2000/day.
 - You will get this error if there was an issue processing the request:
   ```json
   {

@@ -15,6 +15,8 @@ type Request = {
 
 On success, the [`User`](../types.md#user) object of the authenticated user is returned.
 
+**Rate limit**: 10/s per IP, 20/h per IP and username
+
 ### Errors
 
 You will get this error if the request JSON body is malformed:
@@ -46,8 +48,6 @@ You will get this error if the user trying to log in has been banned.
   "message": "User account suspended."
 }
 ```
-
-The rate limit for this endpoint is 10/s per IP and 20/h per IP and username.
 
 ### `?action=logout`
 

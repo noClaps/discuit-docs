@@ -13,6 +13,8 @@ type Request = {
 };
 ```
 
+**Rate limit**: 5/12h
+
 ### Errors
 
 You will get this error if there is no authenticated user in the current session:
@@ -64,5 +66,3 @@ You will get this error if the community being requested has already been reques
   "message": "You already have a pending request for that community"
 }
 ```
-
-The rate limit for this endpoint is 5/12h.

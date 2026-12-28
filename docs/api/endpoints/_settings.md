@@ -6,6 +6,8 @@ This endpoint is used to update the profile and preferences or change the passwo
 
 The request must have either the [`?action=updateProfile`](#actionupdateprofile) or [`?action=changePassword`](#actionchangepassword) query parameter.
 
+**Rate limit**: 5/s, 100/h
+
 ### Errors
 
 You will get this error if there is no authenticated user in the current session:
@@ -47,8 +49,6 @@ You will get this error if the authenticated user has been deleted:
   "message": "Cannot continue because the user is deleted."
 }
 ```
-
-The rate limit for this endpoint is 5/s or 100/h.
 
 ### `?action=updateProfile`
 

@@ -2,7 +2,9 @@
 
 Documentation for the Discuit API.
 
-Base URL: `https://discuit.org/api/`
+**Base URL**: `https://discuit.org/api/`
+
+**Default rate limit**: 1/s, 2000/day
 
 ## Authentication
 
@@ -46,4 +48,4 @@ If there is a part surrounded by curly braces `{}` in the endpoint's path, that 
 
 Each endpoint's page lists its own methods, request bodies, query parameters, response bodies, errors, etc. The shape of error responses is listed on the [errors page](./errors.md), along with some common errors that can be returned by any endpoint. The common type definitions are listed on the [types page](./types.md). Unless stated otherwise, a successful response will return a 200 HTTP status code.
 
-The errors page and some endpoint pages specify a rate limit for the endpoints. The format for the rate limit is `number of requests/time period`. So a rate limit written as "5/12h" means 5 requests every 12 hours and "10/s" means 10 requests every second.
+The format for the rate limit is `number of requests/time period`, so a rate limit written as "5/12h" means 5 requests every 12 hours and "10/s" means 10 requests every second. The default rate limit is listed above and applies to all non-GET API endpoints unless otherwise stated on the endpoint page.
