@@ -456,8 +456,8 @@ type User = {
 
 ```ts
 type Badge = {
-  id: int; // The ID of the badge.
-  type: string; // The type of badge.
+  id: int;
+  type: string;
 };
 ```
 
