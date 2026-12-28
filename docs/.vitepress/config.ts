@@ -41,7 +41,10 @@ export default defineConfig({
                   {
                     text: "/{username}",
                     link: "/api/endpoints/users/{username}/",
-                    items: [{ text: "/feed", link: "/api/endpoints/users/{username}/feed" }],
+                    items: [
+                      { text: "/feed", link: "/api/endpoints/users/{username}/feed" },
+                      { text: "/pro_pic", link: "/api/endpoints/users/{username}/pro_pic" },
+                    ],
                   },
                 ],
               },
