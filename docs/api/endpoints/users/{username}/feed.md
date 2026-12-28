@@ -23,6 +23,11 @@ type Response = {
 };
 ```
 
+Types:
+
+- [`Post`](../../../types.md#post)
+- [`Comment`](../../../types.md#post)
+
 By default, both posts and comments are returned. If you'd only like to see posts, use the `?filter=posts` query parameter. Likewise, if you'd only like to see comments, use the `?filter=comments` query parameter.
 
 By default, 10 items are returned in each page of results. You can configure the limit using the `?limit=` query parameter, up to `?limit=50`.

@@ -449,14 +449,6 @@ type User = {
   notificationsNewCount: int;
   // null if user moderates nothing, or if the endpoint doesn't load the list.
   moddingList: Community[] | null;
-  // Omitted unless viewer is admin and endpoint passes viewer when loading user.
-  lastSeen: datetime | undefined;
-  // Omitted for the same reason as lastSeen.
-  // null if no IP has been recorded.
-  lastSeenIP: string | null | undefined;
-  // Omitted for the same reason as lastSeen.
-  // null if no IP was recorded at signup.
-  createdIP: string | null | undefined;
 };
 ```
 
@@ -466,5 +458,18 @@ type User = {
 type Badge = {
   id: int; // The ID of the badge.
   type: string; // The type of badge.
+};
+```
+
+### AdminViewUser
+
+```ts
+type AdminViewUser = {
+  // Everything from User...
+  userIndex: int;
+  lastSeen: datetime;
+  lastSeenIP: string | null; // null if no IP has been recorded.
+  createdIP: string | null; // null if no IP was recorded at signup.
+  webPushSubscriptionCount: int;
 };
 ```

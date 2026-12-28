@@ -72,7 +72,7 @@ type Request = {
 
 Types:
 
-- [FeedType](../types.md#base-types)
+- [`FeedType`](../types.md#base-types)
 
 You can omit any fields the user doesn't wish to update. This action can return the errors [listed above](#errors).
 

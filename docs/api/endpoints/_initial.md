@@ -25,10 +25,10 @@ type Response = {
 
 Types:
 
-- [ReportReason](../types.md#reportreason)
-- [User](../types.md#user)
-- [Community](../types.md#community)
-- [Mutes](../types.md#mutes)
+- [`ReportReason`](../types.md#reportreason)
+- [`User`](../types.md#user)
+- [`Community`](../types.md#community)
+- [`Mutes`](../types.md#mutes)
 
 ### Errors
 

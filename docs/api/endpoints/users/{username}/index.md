@@ -4,7 +4,7 @@ This endpoint is used to get or delete a user's profile.
 
 ## GET
 
-On success, the [`User`](../../types.md#user) object of the user being requested is returned.
+On success, the [`User`](../../../types.md#user) object of the user being requested is returned.
 
 ### Errors
 
@@ -20,7 +20,7 @@ You will get this error if the user being requested doesn't exist:
 
 ### `?adminsView=true`
 
-To get the admin view of a user, you can use the `?adminsView=true` query parameter. On success, the [`AdminsViewUser`](../../types.md#adminsviewuser) object of the user being requested is returned.
+To get the admin view of a user, you can use the `?adminsView=true` query parameter. On success, the [`AdminViewUser`](../../../types.md#adminviewuser) object of the user being requested is returned.
 
 #### Errors
 
