@@ -37,7 +37,13 @@ export default defineConfig({
               { text: "/community_requests", link: "/api/endpoints/community_requests" },
               {
                 text: "/users",
-                items: [{ text: "/{username}", link: "/api/endpoints/users/{username}" }],
+                items: [
+                  {
+                    text: "/{username}",
+                    link: "/api/endpoints/users/{username}/",
+                    items: [{ text: "/feed", link: "/api/endpoints/users/{username}/feed" }],
+                  },
+                ],
               },
               {
                 text: "Communities",
@@ -133,10 +139,6 @@ export default defineConfig({
                 text: "Users",
                 collapsed: true,
                 items: [
-                  {
-                    text: "/users/{username}/feed",
-                    link: "/api/endpoints/users/users-username-feed	",
-                  },
                   {
                     text: "Lists",
                     collapsed: true,
