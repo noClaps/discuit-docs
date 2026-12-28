@@ -32,6 +32,7 @@ export default defineConfig({
               { text: "/_login", link: "/api/endpoints/_login" },
               { text: "/_signup", link: "/api/endpoints/_signup" },
               { text: "/_user", link: "/api/endpoints/_user" },
+              { text: "/_settings", link: "/api/endpoints/_settings" },
               {
                 text: "/push_subscriptions",
                 link: "/api/endpoints/pushSubscriptions",
@@ -130,7 +131,6 @@ export default defineConfig({
                 text: "Users",
                 collapsed: true,
                 items: [
-                  { text: "/_settings", link: "/api/endpoints/users/settings" },
                   {
                     text: "/users/{username}",
                     link: "/api/endpoints/users/users-username",
