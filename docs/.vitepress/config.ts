@@ -67,7 +67,7 @@ export default defineConfig({
                 text: "/mutes",
                 link: "/mutes/",
                 collapsed: true,
-                items: [],
+                items: [{ text: "/{muteId}", link: "/mutes/{muteId}" }],
               },
               {
                 text: "Communities",
