@@ -64,6 +64,12 @@ export default defineConfig({
                 items: [{ text: "/{postId}", link: "/hidden_posts/{postId}" }],
               },
               {
+                text: "/mutes",
+                link: "/mutes/",
+                collapsed: true,
+                items: [],
+              },
+              {
                 text: "Communities",
                 collapsed: true,
                 items: [
