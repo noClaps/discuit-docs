@@ -13,13 +13,9 @@ type UserGroup = "normal" | "mods" | "admins";
 type ContentType = "post" | "comment";
 type PostType = "text" | "image" | "link";
 type FeedType = "all" | "subscriptions" | "moderating" | "community" | "user";
-type FeedSort = "latest" | "hot" | "activity" | "day" | "week" | "month" | "year" | "all";
 type ImageFormat = "jpeg" | "webp" | "png";
 type ImageFit = "cover" | "contain";
 type ListItemsSort = "addedDsc" | "addedAsc" | "createdDsc" | "createdAsc";
-type MuteType = "user" | "community";
-type CommunitiesSort = "new" | "old" | "size" | "name_asc" | "name_dsc";
-type CommunitiesSet = "all" | "default" | "subscribed";
 ```
 
 ## Comment
