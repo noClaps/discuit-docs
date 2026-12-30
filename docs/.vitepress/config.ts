@@ -73,6 +73,15 @@ export default defineConfig({
                     text: "/users",
                     items: [{ text: "/{mutedUserId}", link: "/mutes/users/{mutedUserId}" }],
                   },
+                  {
+                    text: "/communities",
+                    items: [
+                      {
+                        text: "/{mutedCommunityId}",
+                        link: "/mutes/communities/{mutedCommunityId}",
+                      },
+                    ],
+                  },
                 ],
               },
               {
