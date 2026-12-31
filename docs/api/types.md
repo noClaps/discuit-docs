@@ -162,30 +162,49 @@ type ImageUpload = {
 
 ```ts
 type List = {
-  id: int; // The ID of the list.
-  userId: string; // The ID of the list owner.
-  username: string; // The username of the list owner.
-  name: string; // The name of the list.
-  displayName: string; // The display name of the list.
-  description: string | null; // A description of the list. If no description is set, this is null.
-  public: boolean; // Indicates whether the list is a public or a private list.
-  numItems: int; // Number of items in the list.
-  sort: "addedDsc" | "addedAsc" | "createdDsc" | "createdAsc"; // The current sorting of the list.
-  createdAt: datetime; // The time at which the list was created.
-  lastUpdatedAt: datetime; // The last time an item was added to the list (for brand new lists this value is the same as createdAt).
+  id: int;
+  userId: id;
+  username: string;
+  name: string;
+  displayName: string;
+  description: string | null; // null if list has no description.
+  public: boolean;
+  numItems: int;
+  sort: ListItemsSort;
+  createdAt: datetime;
+  lastUpdatedAt: datetime; // Same as createdAt for new lists.
 };
 ```
 
-## ListItem
+### ListItem
 
 ```ts
-type ListItem = {
-  id: int; // The ID of the list item.
-  listId: int; // The ID of the list in which this is an item.
-  targetType: "post" | "comment"; // The type of the list item, post or comment.
-  targetId: string; // The ID of the original post or comment.
-  createdAt: datetime; // The time at which this list item was created (when the post/comment was added to the list).
-  targetItem: Post | Comment; // The original post or comment object.
+type ListItem = ListItemPost | ListItemComment;
+```
+
+### ListItemPost
+
+```ts
+type ListItemPost = {
+  id: int;
+  listId: int;
+  targetType: "post";
+  targetId: id;
+  createdAt: datetime; // When this item was added to the list
+  targetItem: Post;
+};
+```
+
+### ListItemComment
+
+```ts
+type ListItemComment = {
+  id: int;
+  listId: int;
+  targetType: "comment";
+  targetId: string;
+  createdAt: datetime; // When this item was added to the list
+  targetItem: Comment;
 };
 ```
 

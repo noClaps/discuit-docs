@@ -53,6 +53,11 @@ export default defineConfig({
                         collapsed: true,
                         items: [{ text: "/{badgeId}", link: "/users/{username}/badges/{badgeId}" }],
                       },
+                      {
+                        text: "/lists",
+                        link: "/users/{username}/lists/",
+                        collapsed: true,
+                      },
                     ],
                   },
                 ],
@@ -71,10 +76,12 @@ export default defineConfig({
                   { text: "/{muteId}", link: "/mutes/{muteId}" },
                   {
                     text: "/users",
+                    collapsed: true,
                     items: [{ text: "/{mutedUserId}", link: "/mutes/users/{mutedUserId}" }],
                   },
                   {
                     text: "/communities",
+                    collapsed: true,
                     items: [
                       {
                         text: "/{mutedCommunityId}",
@@ -182,10 +189,6 @@ export default defineConfig({
                     text: "Lists",
                     collapsed: true,
                     items: [
-                      {
-                        text: "/users/{username}/lists",
-                        link: "/api/endpoints/users/lists/lists",
-                      },
                       {
                         text: "/users/.../lists/{listname}",
                         link: "/api/endpoints/users/lists/lists-listname",
