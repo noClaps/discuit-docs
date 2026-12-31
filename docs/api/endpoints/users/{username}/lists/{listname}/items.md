@@ -1,6 +1,6 @@
 # /users/{username}/lists/{listname}/items
 
-This endpoint is used to get, add or remove the items in a list. The name corresponds to the `name` field in the [`List`](../../../types.md#list) object.
+This endpoint is used to get, add or remove the items in a list. The name corresponds to the `name` field in the [`List`](../../../../../types.md#list) object.
 
 ## GET
 
@@ -17,13 +17,13 @@ type Response = {
 
 Types:
 
-- [`ListItem`](../../../../types.md#listitem)
+- [`ListItem`](../../../../../types.md#listitem)
 
 By default, 10 items are returned in each page of results. You can configure the limit using the `?limit=` query parameter.
 
 To see the next page of results, pass the `next` value from your current page's response into the `?next=` query parameter. If `next` is `null` in the response, that means there are no more pages.
 
-The results can be sorted using the `?sort=` query parameter, which has a type of [`ListItemsSort`](../../../../types.md#base-types). If omitted, the default sort is `?sort=addedDsc`.
+The results can be sorted using the `?sort=` query parameter, which has a type of [`ListItemsSort`](../../../../../types.md#base-types). If omitted, the default sort is `?sort=addedDsc`.
 
 ### Errors
 
@@ -93,14 +93,14 @@ type Response = {
 
 Types:
 
-- [`ListItem`](../../../../types.md#listitem)
-- [`ContentType`](../../../../types.md#base-types)
+- [`ListItem`](../../../../../types.md#listitem)
+- [`ContentType`](../../../../../types.md#base-types)
 
 By default, 10 items are returned in each page of results. You can configure the limit using the `?limit=` query parameter.
 
 To see the next page of results, pass the `next` value from your current page's response into the `?next=` query parameter. If `next` is `null` in the response, that means there are no more pages.
 
-The results can be sorted using the `?sort=` query parameter, which has a type of [`ListItemsSort`](../../../../types.md#base-types). If omitted, the default sort is `?sort=addedDsc`.
+The results can be sorted using the `?sort=` query parameter, which has a type of [`ListItemsSort`](../../../../../types.md#base-types). If omitted, the default sort is `?sort=addedDsc`.
 
 **Rate limit**: 2/s, 1000/h
 
@@ -202,8 +202,8 @@ type Response = {
 
 Types:
 
-- [`ListItem`](../../../../types.md#listitem)
-- [`ContentType`](../../../../types.md#base-types)
+- [`ListItem`](../../../../../types.md#listitem)
+- [`ContentType`](../../../../../types.md#base-types)
 
 If the request body is an empty object `{}` or omitted, all of the items are deleted from the list.
 
@@ -211,7 +211,7 @@ By default, 10 items are returned in each page of results. You can configure the
 
 To see the next page of results, pass the `next` value from your current page's response into the `?next=` query parameter. If `next` is `null` in the response, that means there are no more pages.
 
-The results can be sorted using the `?sort=` query parameter, which has a type of [`ListItemsSort`](../../../../types.md#base-types). If omitted, the default sort is `?sort=addedDsc`.
+The results can be sorted using the `?sort=` query parameter, which has a type of [`ListItemsSort`](../../../../../types.md#base-types). If omitted, the default sort is `?sort=addedDsc`.
 
 ### Errors
 

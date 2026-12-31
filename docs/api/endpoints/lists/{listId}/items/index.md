@@ -1,6 +1,6 @@
 # /lists/{listId}/items
 
-This endpoint is used to get, add or remove the items in a list. The ID corresponds to the `id` field in the [`List`](../../../types.md#list) object.
+This endpoint is used to get, add or remove the items in a list. The ID corresponds to the `id` field in the [`List`](../../../../types.md#list) object.
 
 ## GET
 
