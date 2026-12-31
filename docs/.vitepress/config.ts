@@ -37,35 +37,29 @@ export default defineConfig({
               { text: "/push_subscriptions", link: "/push_subscriptions" },
               { text: "/community_requests", link: "/community_requests" },
               {
-                text: "/users",
+                text: "/users/{username}",
+                link: "/users/{username}/",
                 collapsed: true,
                 items: [
+                  { text: "/feed", link: "/users/{username}/feed" },
+                  { text: "/pro_pic", link: "/users/{username}/pro_pic" },
                   {
-                    text: "/{username}",
-                    link: "/users/{username}/",
+                    text: "/badges",
+                    link: "/users/{username}/badges/",
+                    collapsed: true,
+                    items: [{ text: "/{badgeId}", link: "/users/{username}/badges/{badgeId}" }],
+                  },
+                  {
+                    text: "/lists",
+                    link: "/users/{username}/lists/",
                     collapsed: true,
                     items: [
-                      { text: "/feed", link: "/users/{username}/feed" },
-                      { text: "/pro_pic", link: "/users/{username}/pro_pic" },
                       {
-                        text: "/badges",
-                        link: "/users/{username}/badges/",
-                        collapsed: true,
-                        items: [{ text: "/{badgeId}", link: "/users/{username}/badges/{badgeId}" }],
-                      },
-                      {
-                        text: "/lists",
-                        link: "/users/{username}/lists/",
+                        text: "/{listname}",
+                        link: "/users/{username}/lists/{listname}/",
                         collapsed: true,
                         items: [
-                          {
-                            text: "/{listname}",
-                            link: "/users/{username}/lists/{listname}/",
-                            collapsed: true,
-                            items: [
-                              { text: "/items", link: "/users/{username}/lists/{listname}/items" },
-                            ],
-                          },
+                          { text: "/items", link: "/users/{username}/lists/{listname}/items" },
                         ],
                       },
                     ],
