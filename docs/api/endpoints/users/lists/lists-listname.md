@@ -1,7 +1,5 @@
 # /users/\{username\}/lists/\{listname\}
 
-**Alternative endpoint: `/lists/{listId}`**
-
 ## GET
 
 Returns a [List](/api/types#list) object, or a 404 error.

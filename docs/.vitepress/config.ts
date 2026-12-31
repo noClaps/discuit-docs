@@ -94,7 +94,10 @@ export default defineConfig({
               {
                 text: "/lists",
                 collapsed: true,
-                items: [{ text: "/_saved_to", link: "/lists/_saved_to" }],
+                items: [
+                  { text: "/_saved_to", link: "/lists/_saved_to" },
+                  { text: "/{listId}", link: "/lists/{listId}/", collapsed: true, items: [] },
+                ],
               },
               {
                 text: "Communities",
