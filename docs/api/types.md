@@ -176,6 +176,38 @@ type List = {
 };
 ```
 
+### ListItem
+
+```ts
+type ListItem = ListPostItem | ListCommentItem;
+```
+
+### ListPostItem
+
+```ts
+type ListPostItem = {
+  id: int;
+  listId: int;
+  targetType: "post";
+  targetId: id;
+  createdAt: datetime; // When this item was added to the list
+  targetItem: Post;
+};
+```
+
+### ListCommentItem
+
+```ts
+type ListCommentItem = {
+  id: int;
+  listId: int;
+  targetType: "comment";
+  targetId: string;
+  createdAt: datetime; // When this item was added to the list
+  targetItem: Comment;
+};
+```
+
 ## Mutes
 
 ```ts

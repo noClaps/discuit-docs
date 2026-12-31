@@ -9,26 +9,6 @@ This endpoint is used to get the items in a list.
 On success, the following JSON is returned:
 
 ```ts
-type CommentItem = {
-  id: int;
-  listId: int;
-  targetType: "comment";
-  targetId: string;
-  createdAt: datetime; // When this item was added to the list
-  targetItem: Comment;
-};
-
-type PostItem = {
-  id: int;
-  listId: int;
-  targetType: "post";
-  targetId: id;
-  createdAt: datetime; // When this item was added to the list
-  targetItem: Post;
-};
-
-type ListItem = PostItem | CommentItem;
-
 type Response = {
   items: ListItem[];
   next: string | null; // null on the last page.
@@ -37,8 +17,7 @@ type Response = {
 
 Types:
 
-- [`Post`](../../../../types.md#post)
-- [`Comment`](../../../../types.md#comment)
+- [`ListItem`](../../../../types.md#listitem)
 
 By default, 10 items are returned in each page of results. You can configure the limit using the `?limit=` query parameter.
 
@@ -106,26 +85,6 @@ type Request = {
 On success, the paginated feed is returned, including the new item:
 
 ```ts
-type CommentItem = {
-  id: int;
-  listId: int;
-  targetType: "comment";
-  targetId: string;
-  createdAt: datetime; // When this item was added to the list
-  targetItem: Comment;
-};
-
-type PostItem = {
-  id: int;
-  listId: int;
-  targetType: "post";
-  targetId: id;
-  createdAt: datetime; // When this item was added to the list
-  targetItem: Post;
-};
-
-type ListItem = PostItem | CommentItem;
-
 type Response = {
   items: ListItem[];
   next: string | null; // null on the last page.
@@ -134,8 +93,7 @@ type Response = {
 
 Types:
 
-- [`Post`](../../../../types.md#post)
-- [`Comment`](../../../../types.md#comment)
+- [`ListItem`](../../../../types.md#listitem)
 - [`ContentType`](../../../../types.md#base-types)
 
 By default, 10 items are returned in each page of results. You can configure the limit using the `?limit=` query parameter.
@@ -236,26 +194,6 @@ type Request = {
 On success, the paginated feed is returned, without the removed item:
 
 ```ts
-type CommentItem = {
-  id: int;
-  listId: int;
-  targetType: "comment";
-  targetId: string;
-  createdAt: datetime; // When this item was added to the list
-  targetItem: Comment;
-};
-
-type PostItem = {
-  id: int;
-  listId: int;
-  targetType: "post";
-  targetId: id;
-  createdAt: datetime; // When this item was added to the list
-  targetItem: Post;
-};
-
-type ListItem = PostItem | CommentItem;
-
 type Response = {
   items: ListItem[];
   next: string | null; // null on the last page.
@@ -264,8 +202,7 @@ type Response = {
 
 Types:
 
-- [`Post`](../../../../types.md#post)
-- [`Comment`](../../../../types.md#comment)
+- [`ListItem`](../../../../types.md#listitem)
 - [`ContentType`](../../../../types.md#base-types)
 
 If the request body is an empty object `{}` or omitted, all of the items are deleted from the list.
