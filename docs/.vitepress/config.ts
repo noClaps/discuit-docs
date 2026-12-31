@@ -96,7 +96,19 @@ export default defineConfig({
                 collapsed: true,
                 items: [
                   { text: "/_saved_to", link: "/lists/_saved_to" },
-                  { text: "/{listId}", link: "/lists/{listId}/", collapsed: true, items: [] },
+                  {
+                    text: "/{listId}",
+                    link: "/lists/{listId}/",
+                    collapsed: true,
+                    items: [
+                      {
+                        text: "/items",
+                        link: "/lists/{listId}/items/",
+                        collapsed: true,
+                        items: [],
+                      },
+                    ],
+                  },
                 ],
               },
               {

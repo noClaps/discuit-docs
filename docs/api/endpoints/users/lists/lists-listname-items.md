@@ -1,7 +1,5 @@
 # /users/\{username\}/lists/\{listname\}/items
 
-**Alternative endpoint: `/lists/{listId}/items`**
-
 ## GET
 
 Returns an array of list items, each of type [ListItem](/api/types#listitem). Each list item also contains either the [Post](/api/types#post) or the [Comment](/api/types#comment) it refers to.

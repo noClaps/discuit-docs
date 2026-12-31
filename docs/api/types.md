@@ -176,38 +176,6 @@ type List = {
 };
 ```
 
-### ListItem
-
-```ts
-type ListItem = ListItemPost | ListItemComment;
-```
-
-### ListItemPost
-
-```ts
-type ListItemPost = {
-  id: int;
-  listId: int;
-  targetType: "post";
-  targetId: id;
-  createdAt: datetime; // When this item was added to the list
-  targetItem: Post;
-};
-```
-
-### ListItemComment
-
-```ts
-type ListItemComment = {
-  id: int;
-  listId: int;
-  targetType: "comment";
-  targetId: string;
-  createdAt: datetime; // When this item was added to the list
-  targetItem: Comment;
-};
-```
-
 ## Mutes
 
 ```ts
@@ -215,12 +183,6 @@ type Mutes = {
   communityMutes: CommunityMute[];
   userMutes: UserMute[];
 };
-```
-
-### Mute
-
-```ts
-type Mute = UserMute | CommunityMute;
 ```
 
 ### UserMute
