@@ -92,6 +92,11 @@ export default defineConfig({
                 ],
               },
               {
+                text: "/lists",
+                collapsed: true,
+                items: [{ text: "/_saved_to", link: "/lists/_saved_to" }],
+              },
+              {
                 text: "Communities",
                 collapsed: true,
                 items: [
@@ -201,10 +206,6 @@ export default defineConfig({
                         text: "/lists/{listId}/items/{itemId}",
                         link: "/api/endpoints/users/lists/lists-listId-items-itemId",
                       },
-                      {
-                        text: "/lists/_saved_to",
-                        link: "/api/endpoints/users/lists/lists-saved-to",
-                      },
                     ],
                   },
                 ],
@@ -215,9 +216,7 @@ export default defineConfig({
       },
     ],
 
-    outline: {
-      level: [2, 4],
-    },
+    outline: { level: [2, 4] },
 
     socialLinks: [
       {
@@ -227,16 +226,10 @@ export default defineConfig({
       },
     ],
 
-    editLink: {
-      pattern: "https://github.com/discuitnet/docs/edit/main/docs/:path",
-    },
+    editLink: { pattern: "https://github.com/discuitnet/docs/edit/main/docs/:path" },
     externalLinkIcon: true,
-    search: {
-      provider: "local",
-    },
+    search: { provider: "local" },
   },
   lastUpdated: true,
-  sitemap: {
-    hostname: "https://docs.discuit.org",
-  },
+  sitemap: { hostname: "https://docs.discuit.org" },
 });
