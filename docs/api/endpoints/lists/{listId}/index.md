@@ -46,6 +46,10 @@ type Request = {
 };
 ```
 
+Types:
+
+- [ListItemSort](../../../types.md#base-types)
+
 The list name must:
 
 - only contain characters `A-Za-z0-9_`.

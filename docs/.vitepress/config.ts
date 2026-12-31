@@ -57,6 +57,14 @@ export default defineConfig({
                         text: "/lists",
                         link: "/users/{username}/lists/",
                         collapsed: true,
+                        items: [
+                          {
+                            text: "/{listname}",
+                            link: "/users/{username}/lists/{listname}/",
+                            collapsed: true,
+                            items: [],
+                          },
+                        ],
                       },
                     ],
                   },
@@ -209,10 +217,6 @@ export default defineConfig({
                     text: "Lists",
                     collapsed: true,
                     items: [
-                      {
-                        text: "/users/.../lists/{listname}",
-                        link: "/api/endpoints/users/lists/lists-listname",
-                      },
                       {
                         text: "/users/.../{listname}/items",
                         link: "/api/endpoints/users/lists/lists-listname-items",
