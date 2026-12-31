@@ -13,7 +13,7 @@ type Request = {
 };
 ```
 
-On success, the [`User`](../types.md#user) object of the authenticated user is returned.
+On success, the [`User`](../types.md#user) object of the authenticated user is returned. If there is already an authenticated user in the current session, the body is ignored and the [`User`](../types.md#user) object of the current user is returned.
 
 **Rate limit**: 10/s per IP, 20/h per IP and username
 
