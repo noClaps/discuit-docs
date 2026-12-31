@@ -62,7 +62,9 @@ export default defineConfig({
                             text: "/{listname}",
                             link: "/users/{username}/lists/{listname}/",
                             collapsed: true,
-                            items: [],
+                            items: [
+                              { text: "/items", link: "/users/{username}/lists/{listname}/items" },
+                            ],
                           },
                         ],
                       },
@@ -204,22 +206,6 @@ export default defineConfig({
                       {
                         text: "/posts/.../.../{commentId}",
                         link: "/api/endpoints/posts/comments/comments-commentId",
-                      },
-                    ],
-                  },
-                ],
-              },
-              {
-                text: "Users",
-                collapsed: true,
-                items: [
-                  {
-                    text: "Lists",
-                    collapsed: true,
-                    items: [
-                      {
-                        text: "/users/.../{listname}/items",
-                        link: "/api/endpoints/users/lists/lists-listname-items",
                       },
                     ],
                   },
