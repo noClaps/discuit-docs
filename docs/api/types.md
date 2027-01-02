@@ -13,6 +13,7 @@ type UserGroup = "normal" | "mods" | "admins";
 type ContentType = "post" | "comment";
 type PostType = "text" | "image" | "link";
 type FeedType = "all" | "subscriptions" | "moderating" | "community" | "user";
+type FeedSort = "latest" | "day" | "week" | "month" | "year" | "all" | "hot" | "activity";
 type ImageFormat = "jpeg" | "webp" | "png";
 type ImageFit = "cover" | "contain";
 type ListItemsSort = "addedDsc" | "addedAsc" | "createdDsc" | "createdAsc";
@@ -313,78 +314,170 @@ type ModAddNotif = {
 ## Post
 
 ```ts
-type Post = {
-  id: string; // The ID of the post
-  type: "text" | "image" | "link"; // The type of post
-  // The value in https://discuit.org/gaming/post/{publicId}
-  publicId: string;
+type Post = TextPost | ImagePost | LinkPost;
+```
 
-  userId: string; // ID of the author.
-  username: string; // Username of the author.
-  userGhostId: string | undefined; // The ID of the Ghost user in case the user deleted their account
-  // In what capacity the post was created. For "speaking officially" as a mod or an admin.
-  userGroup: "normal" | "admins" | "mods";
-  userDeleted: boolean; // Indicated whether the author's account is deleted
+### TextPost
 
-  isPinned: boolean; // If the post is pinned in the community
-  isPinnedSite: boolean; // If the post is pinned site-wide
-
-  communityId: string; // The ID of the community the post is posted in
-  communityName: string; // The name of that community
-  communityProPic: Image; // The profile picture of that community
-  communityBannerImage: Image; // The banner image of that community
-
-  title: string; // Greater than 3 characters
-  body: string | null; // Body of the post (only valid for text posts, null otherwise)
-  image: Image | null; // The posted image (only valid for image posts, null otherwise); DEPRECATED (use the below field instead)
-  images: Images[]; // The images of the post (only valid for image posts, empty otherwise)
-  link:
-    | {
-        url: string; // The URL of the link.
-        hostname: string; // The hostname of the link. For a URL of "https://discuit.org", this would be "discuit.org".
-        // The image object of the OpenGraph image on the site. If no OpenGraph image was found, this is null.
-        image: Image | null;
-      }
-    | undefined; // If the post is a link post, the link object, otherwise undefined.
-
-  locked: boolean; // If the post was locked
-  lockedBy: string | null; // Who locked the post.
-  // In what capacity the post was locked, undefined if the post is not locked
-  lockedByGroup: "owner" | "admins" | "mods" | undefined;
-  lockedAt: datetime | null; // Time at which the post was locked, null if the post is not locked
-
-  upvotes: int; // The number of upvotes the post has
-  downvotes: int; // The number of downvotes the post has
-  hotness: int; // For ordering posts by 'hot'
-
-  createdAt: datetime; // The time when the post was created
-  editedAt: datetime | null; // Last edited time.
-  // Either the post created time or, if there are comments on the post, the time the most recent comment was created at.
+```ts
+type TextPost = {
+  id: id;
+  type: "text";
+  publicId: string; // ID used in URLs
+  userId: id; // All zeros if author is deleted and viewer isn't admin.
+  username: string;
+  userGhostId: string | undefined; // Omitted unless author is deleted.
+  userGroup: UserGroup;
+  userDeleted: boolean;
+  isPinned: boolean;
+  isPinnedSite: boolean;
+  communityId: id;
+  communityName: string;
+  communityProPic: Image | null; // null if community has no icon.
+  communityBanner: Image | null; // null if community has no banner.
+  title: string;
+  body: string | null; // null if post was created without a body. Empty string if content was deleted.
+  image: null;
+  images: Images[]; // Always empty for this kind of post.
+  locked: boolean;
+  lockedBy: id | null; // null if post isn't locked.
+  lockedByGroup: UserGroup | undefined; // Omitted if post isn't locked.
+  lockedAt: datetime | null; // null if post isn't locked.
+  upvotes: int;
+  downvotes: int;
+  hotness: int;
+  createdAt: datetime;
+  editedAt: datetime | null; // null if post was never edited.
   lastActivityAt: datetime;
-
-  deleted: boolean; // If the post was deleted
-  deletedAt: datetime | null; // Time at which the post was deleted, null if the post has not been deleted
-  deletedBy: string | null; // ID of the user who deleted the post.
-  deletedAs: "normal" | "admins" | "mods" | undefined;
-  // If true, the body of the post and all associated links or images are deleted.
+  deleted: boolean;
+  deletedAt: boolean | null; // null if post isn't deleted.
+  deletedAs: UserGroup | undefined; // Omitted if post isn't deleted.
   deletedContent: boolean;
-  // In what capacity the content was deleted, undefined if the content has not been deleted.
-  deletedContentAs: "normal" | "admins" | "mods" | undefined;
+  deletedContentAs: UserGroup | undefined; // Omitted if post's content wasn't deleted.
+  noComments: int;
+  comments: Comment[] | null; // null if endpoint doesn't load comments.
+  commentsNext: string | null; // Pagination cursor. null if there are no more comments, or endpoint doesn't load comments.
+  userVoted: boolean | null; // null if viewer is logged out, removed their vote or endpoint loads post without a viewer.
+  userVotedUp: boolean | null; // null for the same reasons as userVoted, or if viewer hasn't voted.
+  lastVisitAt: datetime | null; // null if viewer is logged out or has never opened the post, or if post was loaded without viewer
+  newComments: int;
+  isAuthorMuted: boolean;
+  isCommunityMuted: boolean;
+  community: Community | undefined; // Omitted unless loaded by endpoint.
+  author: User | undefined; // Omitted if author's record can't be found. Deleted authors appear as "ghost".
+};
+```
 
-  noComments: int; // Comment count.
-  comments: Comment[] | undefined; // Comments of the post.
-  commentsNext: string | null; // Pagination cursor for comments.
+### ImagePost
 
-  // Indicated whether the authenticated user has voted. If not authenticated, the value is null.
-  userVoted: boolean | null;
-  userVotedUp: boolean | null; // Indicates whether the authenticated user's vote is an upvote.
+```ts
+type ImagePost = {
+  id: id;
+  type: "image";
+  publicId: string; // ID used in URLs
+  userId: id; // All zeros if author is deleted and viewer isn't admin.
+  username: string;
+  userGhostId: string | undefined; // Omitted unless author is deleted.
+  userGroup: UserGroup;
+  userDeleted: boolean;
+  isPinned: boolean;
+  isPinnedSite: boolean;
+  communityId: id;
+  communityName: string;
+  communityProPic: Image | null; // null if community has no icon.
+  communityBanner: Image | null; // null if community has no banner.
+  title: string;
+  body: null; // Always null for this kind of post.
+  image: Image | null; // First of images. null if content was deleted.
+  images: Images[]; // Empty if content was deleted.
+  locked: boolean;
+  lockedBy: id | null; // null if post isn't locked.
+  lockedByGroup: UserGroup | undefined; // Omitted if post isn't locked.
+  lockedAt: datetime | null; // null if post isn't locked.
+  upvotes: int;
+  downvotes: int;
+  hotness: int;
+  createdAt: datetime;
+  editedAt: datetime | null; // null if post was never edited.
+  lastActivityAt: datetime;
+  deleted: boolean;
+  deletedAt: boolean | null; // null if post isn't deleted.
+  deletedAs: UserGroup | undefined; // Omitted if post isn't deleted.
+  deletedContent: boolean;
+  deletedContentAs: UserGroup | undefined; // Omitted if post's content wasn't deleted.
+  noComments: int;
+  comments: Comment[] | null; // null if endpoint doesn't load comments.
+  commentsNext: string | null; // Pagination cursor. null if there are no more comments, or endpoint doesn't load comments.
+  userVoted: boolean | null; // null if viewer is logged out, removed their vote or endpoint loads post without a viewer.
+  userVotedUp: boolean | null; // null for the same reasons as userVoted, or if viewer hasn't voted.
+  lastVisitAt: datetime | null; // null if viewer is logged out or has never opened the post, or if post was loaded without viewer
+  newComments: int;
+  isAuthorMuted: boolean;
+  isCommunityMuted: boolean;
+  community: Community | undefined; // Omitted unless loaded by endpoint.
+  author: User | undefined; // Omitted if author's record can't be found. Deleted authors appear as "ghost".
+};
+```
 
-  // Both of these are false if the user has not been logged in.
-  isAuthorMuted: boolean; // If the author of the post has been muted by the logged in user.
-  isCommunityMuted: boolean; // If the community that the post is in has been muted by the logged in user.
+### LinkPost
 
-  community: Community | undefined; // The Community object of the community that the post is in.
-  author: User | undefined; // The User object of the author of the post.
+```ts
+type LinkPost = {
+  id: id;
+  type: "link";
+  publicId: string; // ID used in URLs
+  userId: id; // All zeros if author is deleted and viewer isn't admin.
+  username: string;
+  userGhostId: string | undefined; // Omitted unless author is deleted.
+  userGroup: UserGroup;
+  userDeleted: boolean;
+  isPinned: boolean;
+  isPinnedSite: boolean;
+  communityId: id;
+  communityName: string;
+  communityProPic: Image | null; // null if community has no icon.
+  communityBanner: Image | null; // null if community has no banner.
+  title: string;
+  body: null; // Always null for this kind of post.
+  image: null; // Always null for this kind of post.
+  images: Images[]; // Always empty for this kind of post.
+  link: PostLink | undefined; // Omitted if content was deleted.
+  locked: boolean;
+  lockedBy: id | null; // null if post isn't locked.
+  lockedByGroup: UserGroup | undefined; // Omitted if post isn't locked.
+  lockedAt: datetime | null; // null if post isn't locked.
+  upvotes: int;
+  downvotes: int;
+  hotness: int;
+  createdAt: datetime;
+  editedAt: datetime | null; // null if post was never edited.
+  lastActivityAt: datetime;
+  deleted: boolean;
+  deletedAt: boolean | null; // null if post isn't deleted.
+  deletedAs: UserGroup | undefined; // Omitted if post isn't deleted.
+  deletedContent: boolean;
+  deletedContentAs: UserGroup | undefined; // Omitted if post's content wasn't deleted.
+  noComments: int;
+  comments: Comment[] | null; // null if endpoint doesn't load comments.
+  commentsNext: string | null; // Pagination cursor. null if there are no more comments, or endpoint doesn't load comments.
+  userVoted: boolean | null; // null if viewer is logged out, removed their vote or endpoint loads post without a viewer.
+  userVotedUp: boolean | null; // null for the same reasons as userVoted, or if viewer hasn't voted.
+  lastVisitAt: datetime | null; // null if viewer is logged out or has never opened the post, or if post was loaded without viewer
+  newComments: int;
+  isAuthorMuted: boolean;
+  isCommunityMuted: boolean;
+  community: Community | undefined; // Omitted unless loaded by endpoint.
+  author: User | undefined; // Omitted if author's record can't be found. Deleted authors appear as "ghost".
+};
+```
+
+#### PostLink
+
+```ts
+type PostLink = {
+  url: string;
+  hostname: string;
+  image: Image | null; // null if no preview image was found or saved when post was created.
 };
 ```
 

@@ -116,6 +116,12 @@ export default defineConfig({
                 ],
               },
               {
+                text: "/posts",
+                collapsed: true,
+                link: "/posts/",
+                items: [],
+              },
+              {
                 text: "Communities",
                 collapsed: true,
                 items: [
@@ -180,7 +186,6 @@ export default defineConfig({
                 collapsed: true,
                 items: [
                   { text: "/_postVote", link: "/api/endpoints/posts/postVote" },
-                  { text: "/posts", link: "/api/endpoints/posts/posts" },
                   {
                     text: "/posts/{postId}",
                     link: "/api/endpoints/posts/posts-postId",
